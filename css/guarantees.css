@@ -1,0 +1,153 @@
+.warranty-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.warranty-cards__item {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary-dark);
+  border-radius: var(--radius-md);
+  padding: var(--panel-padding);
+  box-shadow: none;
+}
+
+.warranty-cards__years {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-accent);
+  font-size: 20px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+}
+
+.warranty-cards__title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  margin-bottom: 10px;
+}
+
+.warranty-cards__text {
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+.docs-verified {
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-primary-dark);
+  border-radius: var(--radius-md);
+  padding: var(--panel-padding);
+}
+
+.docs-verified__title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.docs-verified__desc {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+}
+
+.docs-verified__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.docs-verified__item {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary-dark);
+  border-radius: var(--radius-base);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.docs-verified__item strong {
+  color: var(--color-primary-dark);
+  font-size: 15px;
+}
+
+.docs-verified__item span {
+  color: var(--color-text-muted);
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq__item {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary-dark);
+  border-radius: var(--radius-md);
+}
+
+.faq__item--open {
+  border-color: var(--color-primary);
+}
+
+.faq__question {
+  width: 100%;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-inter);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq__icon {
+  width: 28px;
+  height: 28px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.faq__answer {
+  display: none;
+  padding: 0 22px 20px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  padding-top: 14px;
+}
+
+.faq__item--open .faq__answer {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .warranty-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs-verified__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

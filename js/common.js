@@ -14,6 +14,31 @@
     }, 4000);
   };
 
+  function setFieldError(input, message) {
+    if (!input) return;
+    var field = input.closest('.form-field');
+    var errorEl = field ? field.querySelector('.form-field__error') : null;
+    if (!errorEl && field) {
+      errorEl = document.createElement('p');
+      errorEl.className = 'form-field__error';
+      if (input.id) {
+        errorEl.id = input.id + '-error';
+        input.setAttribute('aria-describedby', errorEl.id);
+      }
+      errorEl.hidden = true;
+      field.appendChild(errorEl);
+    }
+    if (message) {
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      input.removeAttribute('aria-invalid');
+    }
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.hidden = !message;
+    }
+  }
+
   window.toggleRequestModal = function (isOpen, presetTopic) {
     var modal = document.getElementById('request-modal');
     if (!modal) return;
@@ -24,6 +49,9 @@
       }
       if (!modal.open) modal.showModal();
     } else if (modal.open) {
+      modal.querySelectorAll('.form-field__input').forEach(function (input) {
+        setFieldError(input, '');
+      });
       modal.close();
     }
   };
@@ -93,28 +121,44 @@
       var phoneInput = form.querySelector('input[type="tel"]');
       var status = form.querySelector('[role="status"]');
 
+      form.setAttribute('novalidate', '');
+
       form.addEventListener('input', function (e) {
         if (e.target === nameInput || e.target === phoneInput) {
           e.target.setCustomValidity('');
+          setFieldError(e.target, '');
         }
         if (status) status.textContent = '';
       });
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var phone = phoneInput.value.trim();
+        var phone = phoneInput ? phoneInput.value.trim() : '';
         var digitCount = phone.replace(/\D/g, '').length;
+        var validName = Boolean(nameInput && nameInput.value.trim());
         var validPhone = /^\+?[\d\s().-]+$/.test(phone) && digitCount >= 7 && digitCount <= 15;
-        nameInput.setCustomValidity(nameInput.value.trim() ? '' : 'Укажите имя или название организации.');
-        phoneInput.setCustomValidity(validPhone ? '' : 'Укажите номер телефона из 7–15 цифр.');
-        if (!form.reportValidity()) return;
+
+        var nameMsg = validName ? '' : 'Укажите имя или название организации.';
+        var phoneMsg = validPhone ? '' : 'Укажите номер телефона из 7–15 цифр.';
+
+        setFieldError(nameInput, nameMsg);
+        setFieldError(phoneInput, phoneMsg);
+
+        if (!validName || !validPhone) {
+          if (!validName && nameInput) {
+            nameInput.focus();
+          } else if (!validPhone && phoneInput) {
+            phoneInput.focus();
+          }
+          return;
+        }
 
         var message = 'Заявка принята! Инженер свяжется с вами в ближайшее время.';
+        form.reset();
         if (status) {
           status.textContent = message;
         } else {
           window.toggleRequestModal(false);
-          form.reset();
           window.showSetiToast(message);
         }
       });

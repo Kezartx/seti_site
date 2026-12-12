@@ -110,19 +110,20 @@
       }
 
       var total = 0;
-      listEl.innerHTML = items
-        .map(function (it) {
-          var cost = Math.round(it.cost);
-          total += cost;
-          return (
-            '<li class="calc__breakdown-item"><span>' +
-            it.label +
-            '</span><strong>' +
-            formatRub(cost) +
-            '</strong></li>'
-          );
-        })
-        .join('');
+      var nodes = items.map(function (it) {
+        var cost = Math.round(it.cost);
+        total += cost;
+        var li = document.createElement('li');
+        li.className = 'calc__breakdown-item';
+        var span = document.createElement('span');
+        span.textContent = it.label;
+        var strong = document.createElement('strong');
+        strong.textContent = formatRub(cost);
+        li.appendChild(span);
+        li.appendChild(strong);
+        return li;
+      });
+      listEl.replaceChildren.apply(listEl, nodes);
       totalEl.textContent = formatRub(total);
     }
 

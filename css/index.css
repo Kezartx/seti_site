@@ -48,8 +48,8 @@
 
 .hero__metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 2vw, 14px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 12px);
 }
 
 .hero__metric-card {
@@ -86,23 +86,9 @@
 
 .hero__image {
   width: 100%;
-  height: clamp(180px, 42vw, 310px);
+  height: clamp(220px, 42vw, 360px);
   object-fit: cover;
   border-radius: var(--radius-sm);
-}
-
-.hero__image-caption {
-  padding: 12px 10px 6px;
-  color: var(--color-text);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 13px;
-}
-
-.hero__image-caption strong {
-  color: var(--color-primary);
-  font-size: 14px;
 }
 
 .directions {
@@ -113,7 +99,7 @@
 
 .directions__card {
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--panel-padding);
   display: flex;
@@ -189,7 +175,7 @@
 .advantages__tab {
   padding: 14px 16px;
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-base);
   font-family: inherit;
   font-size: 14px;
@@ -211,7 +197,7 @@
 
 .advantages__panel {
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--panel-padding);
 }
@@ -237,7 +223,7 @@
 
 .advantages__highlight-box {
   background-color: var(--color-primary-light);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   padding: 12px 14px;
   font-family: var(--font-accent);
   font-size: 14px;
@@ -254,7 +240,7 @@
 
 .workflow__step {
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 22px 18px;
 }
@@ -278,7 +264,7 @@
 }
 
 .workflow__text {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--color-text-muted);
 }
 
@@ -294,10 +280,15 @@
 }
 
 @media (max-width: 600px) {
+  .hero__metrics,
   .advantages__tabs,
   .advantages__highlights,
   .workflow {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero__grid {

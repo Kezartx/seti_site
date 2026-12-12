@@ -20,6 +20,8 @@
   --color-primary-dark: #0a3d62;
   --color-primary-darker: #0a3d62;
   --color-primary-light: #e8eff6;
+  --color-accent: #c44400;
+  --color-accent-dark: #a33800;
   --color-white: #ffffff;
   --color-bg-alt: #f4f7fa;
   --color-text: #1e242b;
@@ -155,7 +157,7 @@ ul {
 }
 
 .logo__subtitle {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--color-text-muted);
   letter-spacing: 0.4px;
   margin-top: 2px;
@@ -201,6 +203,17 @@ ul {
   border-color: var(--color-primary-dark);
 }
 
+.button--accent {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  border-color: var(--color-accent);
+}
+
+.button--accent:hover {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+}
+
 .button--white {
   background-color: var(--color-white);
   color: var(--color-primary);
@@ -235,6 +248,7 @@ ul {
 
 .button--sm {
   padding: 8px 16px;
+  min-height: 44px;
   font-size: 13px;
 }
 
@@ -320,6 +334,9 @@ ul {
 
 .header__actions .button {
   white-space: nowrap;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .header__phone {
@@ -331,15 +348,22 @@ ul {
 
 .header__burger {
   display: none;
+  align-items: center;
+  gap: 6px;
   background: transparent;
   border: 1px solid var(--color-primary-dark);
   border-radius: var(--radius-base);
   color: var(--color-primary);
   padding: 7px 11px;
+  min-height: 44px;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.header__burger:hover {
+  background-color: var(--color-primary-light);
 }
 
 .section {
@@ -550,12 +574,18 @@ body.page:has(.modal[open]) {
   border: 1px solid var(--color-primary);
   color: var(--color-primary);
   border-radius: var(--radius-base);
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.modal__close:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 .modal__note {
@@ -648,7 +678,7 @@ body.page:has(.modal[open]) {
   }
 
   .header__burger {
-    display: inline-block;
+    display: inline-flex;
   }
 
   .header__nav {
@@ -689,12 +719,23 @@ body.page:has(.modal[open]) {
 
 @media (max-width: 640px) {
   :root {
-    --header-offset: 124px;
+    --header-offset: 112px;
+  }
+
+  .logo__subtitle {
+    display: none;
   }
 
   .header__inner {
     grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 62px;
+    padding-top: 8px;
+    padding-bottom: 8px;
     row-gap: 8px;
+  }
+
+  .header__actions .button {
+    min-height: 44px;
   }
 
   .header__actions {

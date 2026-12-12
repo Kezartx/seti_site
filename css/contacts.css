@@ -21,14 +21,20 @@
 
 .contacts__office-btn {
   padding: 10px 14px;
+  min-height: 44px;
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-base);
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
   color: var(--color-text);
   cursor: pointer;
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.contacts__office-btn:hover {
+  border-color: var(--color-primary);
 }
 
 .contacts__office-btn--active {
@@ -39,7 +45,7 @@
 
 .contacts__card {
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: min(24px, var(--panel-padding));
   margin-bottom: 20px;
@@ -54,7 +60,7 @@
 }
 
 .contacts__card-row {
-  font-size: 14.5px;
+  font-size: 14px;
   margin-bottom: 8px;
 }
 
@@ -67,7 +73,7 @@
 
 .contacts__requisites {
   background-color: var(--color-bg-alt);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-base);
   padding: min(20px, var(--panel-padding));
 }
@@ -79,13 +85,13 @@
 }
 
 .contacts__req-text {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--color-text-muted);
 }
 
 .contacts__form-box {
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--panel-padding);
   box-shadow: none;

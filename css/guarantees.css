@@ -7,7 +7,7 @@
 
 .warranty-cards__item {
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--panel-padding);
   box-shadow: none;
@@ -33,13 +33,13 @@
 }
 
 .warranty-cards__text {
-  font-size: 14.5px;
+  font-size: 14px;
   color: var(--color-text-muted);
 }
 
 .docs-verified {
   background-color: var(--color-bg-alt);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--panel-padding);
 }
@@ -64,7 +64,7 @@
 
 .docs-verified__item {
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-base);
   padding: 14px 16px;
   display: flex;
@@ -90,7 +90,7 @@
 
 .faq__item {
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
 }
 
@@ -114,6 +114,11 @@
   color: var(--color-text);
   text-align: left;
   cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.faq__question:hover {
+  background-color: var(--color-bg-alt);
 }
 
 .faq__icon {

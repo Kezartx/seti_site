@@ -15,8 +15,9 @@
 
 .catalog__filter-btn {
   padding: 10px 18px;
+  min-height: 44px;
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-base);
   font-family: inherit;
   font-size: 14px;
@@ -57,7 +58,7 @@
 
 .service-card {
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: min(26px, var(--panel-padding));
   display: flex;
@@ -78,7 +79,7 @@
 .service-card__tag {
   align-self: flex-start;
   font-family: var(--font-accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.7px;
@@ -102,7 +103,7 @@
 }
 
 .service-card__desc {
-  font-size: 14.5px;
+  font-size: 14px;
   color: var(--color-text-muted);
   margin-bottom: 18px;
   flex-grow: 1;

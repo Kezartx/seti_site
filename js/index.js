@@ -62,11 +62,13 @@
 
         titleEl.textContent = data.title;
         textEl.textContent = data.text;
-        listEl.innerHTML = data.badges
-          .map(function (b) {
-            return '<div class="advantages__highlight-box">' + b + '</div>';
-          })
-          .join('');
+        var badgeNodes = data.badges.map(function (b) {
+          var box = document.createElement('div');
+          box.className = 'advantages__highlight-box';
+          box.textContent = b;
+          return box;
+        });
+        listEl.replaceChildren.apply(listEl, badgeNodes);
       });
     });
   });

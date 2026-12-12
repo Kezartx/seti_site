@@ -7,7 +7,7 @@
 
 .calc__form-panel {
   background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--panel-padding);
   box-shadow: none;
@@ -29,8 +29,9 @@
 
 .calc__mode-btn {
   padding: 12px 14px;
+  min-height: 44px;
   background-color: var(--color-bg-alt);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-base);
   font-family: inherit;
   font-size: 14px;
@@ -38,6 +39,10 @@
   color: var(--color-text);
   cursor: pointer;
   transition: all var(--transition-base);
+}
+
+.calc__mode-btn:hover {
+  border-color: var(--color-primary);
 }
 
 .calc__mode-btn--active {
@@ -54,7 +59,7 @@
 
 .calc__subpanel {
   background-color: var(--color-bg-alt);
-  border: 1px solid var(--color-primary-dark);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-base);
   padding: min(18px, var(--panel-padding));
   margin-bottom: 18px;
@@ -125,7 +130,7 @@
 .calc__summary-badge {
   display: inline-block;
   font-family: var(--font-accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.7px;

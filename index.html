@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -50,10 +50,11 @@
             <a class="header__link" href="contacts.html">Контакты</a>
           </li>
         </ul>
+        <a class="header__mobile-phone" href="tel:+79997776655">Позвонить: +7 999 777 66 55</a>
       </nav>
 
       <div class="header__actions">
-        <a class="header__phone" href="tel:+79997776655">8 999 777 66 55</a>
+        <a class="header__phone" href="tel:+79997776655">+7 999 777 66 55</a>
         <button class="button button--accent" type="button" data-open-modal="Вызов инженера на замер">
           Заказать расчёт
         </button>
@@ -66,7 +67,6 @@
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__content">
-          <span class="hero__tag">Инженерно-строительная компания «СЕТИ»</span>
           <h1 class="hero__title">Профессиональный электромонтаж и капитальное строительство под ключ</h1>
           <p class="hero__text">
             Проектируем и монтируем силовые электросети до 10 кВ, собираем щитовое оборудование ВРУ/ГРЩ и возводим жилые, коммерческие и промышленные здания с официальной гарантией по договору до 10 лет.
@@ -107,7 +107,6 @@
       <div class="container">
         <div class="section__header">
 
-          <span class="section__badge">Профиль компании</span>
           <h2 class="section__title">Направления работы компании «СЕТИ»</h2>
           <p class="section__subtitle">
             Выполняем как отдельные электромонтажные или общестроительные подряды, так и полное возведение здания от фундамента до ввода в эксплуатацию.
@@ -131,8 +130,8 @@
               <li class="directions__item">Пусконаладка и испытания собственной электролабораторией с протоколами</li>
             </ul>
             <div class="directions__footer">
-              <a class="button button--primary" href="services.html">Все услуги электромонтажа</a>
-              <a class="button button--outline" href="calculator.html">Смета на электрику</a>
+              <a class="button button--primary" href="services.html?cat=electro">Все услуги электромонтажа</a>
+              <a class="button button--outline" href="calculator.html?mode=electro">Смета на электрику</a>
             </div>
           </article>
 
@@ -151,8 +150,8 @@
               <li class="directions__item">Черновая и чистовая инженерно-техническая подготовка помещений под ключ</li>
             </ul>
             <div class="directions__footer">
-              <a class="button button--primary" href="services.html">Строительные услуги</a>
-              <a class="button button--outline" href="calculator.html">Смета на строительство</a>
+              <a class="button button--primary" href="services.html?cat=build">Строительные услуги</a>
+              <a class="button button--outline" href="calculator.html?mode=build">Смета на строительство</a>
             </div>
           </article>
         </div>
@@ -162,7 +161,6 @@
     <section class="section section--alt">
       <div class="container">
         <div class="section__header">
-          <span class="section__badge">Стандарты работы</span>
           <h2 class="section__title">Условия и контроль</h2>
           <p class="section__subtitle">
             Переключайте вкладки ниже, чтобы ознакомиться с тем, как устроен инженерный контроль и ценообразование в нашей компании.
@@ -203,7 +201,6 @@
     <section class="section">
       <div class="container">
         <div class="section__header">
-          <span class="section__badge">Регламент</span>
           <h2 class="section__title">Порядок работы</h2>
         </div>
 
@@ -233,6 +230,71 @@
             <h3 class="workflow__title">Испытания и сдача по акту</h3>
             <p class="workflow__text">Проводим пусконаладку, лабораторные замеры сопротивления изоляции и передаём гарантийный сертификат.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">Примеры выполненных объектов</h2>
+          <p class="section__subtitle">
+            Реализованные проекты по электромонтажу, сборке щитовых ВРУ/ГРЩ и строительству зданий под ключ.
+          </p>
+        </div>
+
+        <div class="home-projects__grid">
+          <a class="home-project" href="portfolio.html?project=p1">
+            <div class="home-project__img-wrap">
+              <img class="home-project__img" loading="lazy" width="1152" height="864" src="images/project-grsh.jpg" alt="Распределительные шкафы с медными шинами">
+              <span class="home-project__badge">Электромонтаж</span>
+            </div>
+            <div class="home-project__body">
+              <h3 class="home-project__title">Сборка и монтаж ГРЩ 1250 А в логистическом комплексе</h3>
+              <p class="home-project__meta">Срок: 24 дня • Испытания ЭТЛ</p>
+            </div>
+          </a>
+
+          <a class="home-project" href="portfolio.html?project=p2">
+            <div class="home-project__img-wrap">
+              <img class="home-project__img" loading="lazy" width="1152" height="864" src="images/project-office.jpg" alt="Каркас административного здания на этапе строительства">
+              <span class="home-project__badge">Строительство + ЭОМ</span>
+            </div>
+            <div class="home-project__body">
+              <h3 class="home-project__title">Возведение административно-офисного здания (монолит + фасад)</h3>
+              <p class="home-project__meta">Площадь: 3 200 м² • Под ключ</p>
+            </div>
+          </a>
+
+          <a class="home-project" href="portfolio.html?project=p3">
+            <div class="home-project__img-wrap">
+              <img class="home-project__img" loading="lazy" width="1120" height="836" src="images/project-cottage.jpg" alt="Строительство двухэтажного коттеджа с архитектурной подсветкой">
+              <span class="home-project__badge">Дом под ключ</span>
+            </div>
+            <div class="home-project__body">
+              <h3 class="home-project__title">Коттедж 260 м²: строительство, электрика и фасадный свет</h3>
+              <p class="home-project__meta">Гарантия: 10 лет по договору</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="home-projects__footer">
+          <a class="button button--outline" href="portfolio.html">Смотреть все 6 объектов</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--blue">
+      <div class="container cta-banner">
+        <div class="cta-banner__content">
+          <h2 class="section__title">Нужна точная смета или выезд инженера?</h2>
+          <p class="section__subtitle">
+            Рассчитайте ориентировочный бюджет в онлайн-калькуляторе или оставьте заявку — инженер свяжется за 15 минут.
+          </p>
+        </div>
+        <div class="cta-banner__actions">
+          <button class="button button--accent" type="button" data-open-modal="Вызов инженера на замер">Заказать расчёт</button>
+          <a class="button button--outline-white" href="calculator.html">Открыть калькулятор</a>
         </div>
       </div>
     </section>
@@ -270,17 +332,17 @@
         <div class="footer__col">
           <h3 class="footer__heading">Направления</h3>
           <ul class="footer__list">
-            <li><a class="footer__link" href="services.html">Сборка щитов ВРУ и ГРЩ</a></li>
-            <li><a class="footer__link" href="services.html">Электромонтаж в коттеджах</a></li>
-            <li><a class="footer__link" href="services.html">Монолитное строительство</a></li>
-            <li><a class="footer__link" href="services.html">Малоэтажные дома под ключ</a></li>
-            <li><a class="footer__link" href="services.html">Промышленные кабельные трассы</a></li>
+            <li><a class="footer__link" href="services.html?cat=electro">Сборка щитов ВРУ и ГРЩ</a></li>
+            <li><a class="footer__link" href="services.html?cat=electro">Электромонтаж в коттеджах</a></li>
+            <li><a class="footer__link" href="services.html?cat=build">Монолитное строительство</a></li>
+            <li><a class="footer__link" href="services.html?cat=build">Малоэтажные дома под ключ</a></li>
+            <li><a class="footer__link" href="services.html?cat=electro">Промышленные кабельные трассы</a></li>
           </ul>
         </div>
 
         <div class="footer__col">
           <h3 class="footer__heading">Контактный центр</h3>
-          <p class="footer__contact-item"><strong>Тел.:</strong> <a href="tel:+79997776655">8 999 777 66 55</a></p>
+          <p class="footer__contact-item"><strong>Тел.:</strong> <a href="tel:+79997776655">+7 999 777 66 55</a></p>
           <p class="footer__contact-item"><strong>Почта:</strong> <a href="mailto:info@сети.tech">info@сети.tech</a></p>
           <p class="footer__contact-item"><strong>Офис:</strong> г. Владимир, ул. Производственная, д. 14, корп. 2</p>
           <p class="footer__contact-item"><strong>Режим:</strong> Пн–Сб с 08:00 до 20:00</p>
@@ -301,7 +363,7 @@
         <button class="modal__close" id="modal-close" type="button" aria-label="Закрыть">×</button>
       </div>
       <p class="modal__note" id="modal-note">
-        Оставьте контакты — инженер перезвонит в течение 15 минут. Для срочной связи звоните <a href="tel:+79997776655">8 999 777 66 55</a>.
+        Оставьте контакты — инженер перезвонит в течение 15 минут. Для срочной связи звоните <a href="tel:+79997776655">+7 999 777 66 55</a>.
       </p>
       <form class="modal__form" id="modal-request-form" method="dialog" data-demo-request>
         <div class="form-field">
@@ -316,6 +378,10 @@
           <label class="form-field__label" for="modal-phone">Телефон для связи</label>
           <input class="form-field__input" id="modal-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00" required>
         </div>
+        <label class="form-consent">
+          <input type="checkbox" data-request-consent checked required>
+          <span>Согласен на обработку персональных данных для связи по заявке</span>
+        </label>
         <button class="button button--accent button--full" type="submit">
           Отправить заявку
         </button>

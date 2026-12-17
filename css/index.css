@@ -77,18 +77,19 @@
 }
 
 .hero__image-frame {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-primary-dark);
-  padding: 8px;
+  background-color: transparent;
+  border: none;
+  padding: 0;
   border-radius: var(--radius-md);
-  box-shadow: none;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(7, 29, 49, 0.32);
 }
 
 .hero__image {
   width: 100%;
   height: clamp(220px, 42vw, 360px);
   object-fit: cover;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
 }
 
 .directions {
@@ -104,7 +105,13 @@
   padding: var(--panel-padding);
   display: flex;
   flex-direction: column;
-  box-shadow: none;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.directions__card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
 }
 
 .directions__header {
@@ -174,6 +181,7 @@
 
 .advantages__tab {
   padding: 14px 16px;
+  min-height: 44px;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-base);
@@ -182,7 +190,7 @@
   font-weight: 700;
   color: var(--color-text);
   cursor: pointer;
-  transition: all var(--transition-base);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .advantages__tab:hover {
@@ -243,6 +251,13 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.workflow__step:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
 }
 
 .workflow__num {
@@ -268,13 +283,114 @@
   color: var(--color-text-muted);
 }
 
+.home-projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.home-project {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.home-project:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.home-project__img-wrap {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background-color: var(--color-primary-darker);
+}
+
+.home-project__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.home-project:hover .home-project__img {
+  transform: scale(1.03);
+}
+
+.home-project__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.home-project__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.home-project__title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--color-primary-dark);
+}
+
+.home-project__meta {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: auto;
+}
+
+.home-projects__footer {
+  display: flex;
+  justify-content: center;
+}
+
+.cta-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.cta-banner__content {
+  max-width: 640px;
+}
+
+.cta-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 @media (max-width: 960px) {
   .hero__grid,
   .directions {
     grid-template-columns: minmax(0, 1fr);
   }
   .advantages__tabs,
-  .workflow {
+  .workflow,
+  .home-projects__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -283,7 +399,8 @@
   .hero__metrics,
   .advantages__tabs,
   .advantages__highlights,
-  .workflow {
+  .workflow,
+  .home-projects__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -33,11 +33,16 @@
     var electroBox = document.getElementById('calc-electro-fields');
     var buildBox = document.getElementById('calc-build-fields');
     var totalEl = document.getElementById('calc-total-price');
+    var mobileTotalEl = document.getElementById('calc-mobile-total');
     var listEl = document.getElementById('calc-breakdown-list');
     var sendBtn = document.getElementById('calc-send-btn');
     var resetBtn = document.getElementById('calc-reset-btn');
 
-    var currentMode = 'electro';
+    var params = new URLSearchParams(window.location.search);
+    var initialMode = params.get('mode');
+    var currentMode = (initialMode === 'electro' || initialMode === 'build' || initialMode === 'complex')
+      ? initialMode
+      : 'electro';
 
     function setMode(mode) {
       currentMode = mode;
@@ -61,6 +66,7 @@
       sendBtn.disabled = invalidPoints;
       if (invalidPoints) {
         totalEl.textContent = '—';
+        if (mobileTotalEl) mobileTotalEl.textContent = '—';
         listEl.replaceChildren();
         return;
       }
@@ -124,7 +130,9 @@
         return li;
       });
       listEl.replaceChildren.apply(listEl, nodes);
-      totalEl.textContent = formatRub(total);
+      var formattedTotal = formatRub(total);
+      totalEl.textContent = formattedTotal;
+      if (mobileTotalEl) mobileTotalEl.textContent = formattedTotal;
     }
 
     modeBtns.forEach(function (btn) {

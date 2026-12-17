@@ -239,42 +239,50 @@
       });
     });
 
+    function openProjectPassport(id) {
+      var info = PASSPORTS[id];
+      if (!info || !pTitle || !pDesc || !pMeta || !projectModal) return;
+      currentPhotos = info.photos || [];
+      renderThumbs();
+      renderPhoto(0);
+      pTitle.textContent = info.title;
+      if (pSpecs) {
+        pSpecs.innerHTML = '';
+        (info.specs || []).forEach(function (spec) {
+          var item = document.createElement('div');
+          item.className = 'project-modal__spec-item';
+          var strong = document.createElement('strong');
+          strong.textContent = spec.label;
+          var val = document.createTextNode(spec.value);
+          item.appendChild(strong);
+          item.appendChild(val);
+          pSpecs.appendChild(item);
+        });
+      }
+      pDesc.textContent = info.desc;
+      if (pDetails) {
+        pDetails.innerHTML = '';
+        (info.details || []).forEach(function (point) {
+          var li = document.createElement('li');
+          li.textContent = point;
+          pDetails.appendChild(li);
+        });
+      }
+      pMeta.textContent = info.meta;
+      if (!projectModal.open) {
+        projectModal.showModal();
+      }
+    }
+
     detailBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-project-detail');
-        var info = PASSPORTS[id];
-        if (!info || !pTitle || !pDesc || !pMeta || !projectModal) return;
-        currentPhotos = info.photos || [];
-        renderThumbs();
-        renderPhoto(0);
-        pTitle.textContent = info.title;
-        if (pSpecs) {
-          pSpecs.innerHTML = '';
-          (info.specs || []).forEach(function (spec) {
-            var item = document.createElement('div');
-            item.className = 'project-modal__spec-item';
-            var strong = document.createElement('strong');
-            strong.textContent = spec.label;
-            var val = document.createTextNode(spec.value);
-            item.appendChild(strong);
-            item.appendChild(val);
-            pSpecs.appendChild(item);
-          });
-        }
-        pDesc.textContent = info.desc;
-        if (pDetails) {
-          pDetails.innerHTML = '';
-          (info.details || []).forEach(function (point) {
-            var li = document.createElement('li');
-            li.textContent = point;
-            pDetails.appendChild(li);
-          });
-        }
-        pMeta.textContent = info.meta;
-        if (!projectModal.open) {
-          projectModal.showModal();
-        }
+        openProjectPassport(btn.getAttribute('data-project-detail'));
       });
     });
+
+    var initialProject = new URLSearchParams(window.location.search).get('project');
+    if (initialProject && PASSPORTS[initialProject]) {
+      openProjectPassport(initialProject);
+    }
   });
 })();

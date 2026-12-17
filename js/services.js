@@ -6,10 +6,22 @@
     var searchInput = document.getElementById('service-search-input');
     var cards = document.querySelectorAll('#services-grid .service-card');
     var emptyMessage = document.getElementById('services-empty');
+    var emptyBox = document.getElementById('services-empty-box');
+    var resetBtn = document.getElementById('services-reset-btn');
 
     if (!searchInput || !emptyMessage) return;
 
-    var activeCategory = 'all';
+    var params = new URLSearchParams(window.location.search);
+    var initialCat = params.get('cat');
+    var activeCategory = (initialCat === 'electro' || initialCat === 'build') ? initialCat : 'all';
+
+    function syncFilterButtons() {
+      filterBtns.forEach(function (button) {
+        var active = (button.getAttribute('data-service-filter') || 'all') === activeCategory;
+        button.classList.toggle('catalog__filter-btn--active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    }
 
     function applyServiceFilter() {
       var query = searchInput.value.toLowerCase().trim().replace(/ё/g, 'е');
@@ -23,21 +35,29 @@
         if (matches) hasResults = true;
       });
       emptyMessage.textContent = hasResults ? '' : 'Услуги не найдены. Измените запрос или выберите другую категорию.';
+      if (emptyBox) emptyBox.hidden = hasResults;
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        activeCategory = 'all';
+        searchInput.value = '';
+        syncFilterButtons();
+        applyServiceFilter();
+        searchInput.focus();
+      });
     }
 
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         activeCategory = btn.getAttribute('data-service-filter') || 'all';
-        filterBtns.forEach(function (button) {
-          var active = button === btn;
-          button.classList.toggle('catalog__filter-btn--active', active);
-          button.setAttribute('aria-pressed', String(active));
-        });
+        syncFilterButtons();
         applyServiceFilter();
       });
     });
 
     searchInput.addEventListener('input', applyServiceFilter);
+    syncFilterButtons();
     applyServiceFilter();
   });
 })();

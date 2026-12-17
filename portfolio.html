@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -50,10 +50,11 @@
             <a class="header__link" href="contacts.html">Контакты</a>
           </li>
         </ul>
+        <a class="header__mobile-phone" href="tel:+79997776655">Позвонить: +7 999 777 66 55</a>
       </nav>
 
       <div class="header__actions">
-        <a class="header__phone" href="tel:+79997776655">8 999 777 66 55</a>
+        <a class="header__phone" href="tel:+79997776655">+7 999 777 66 55</a>
         <button class="button button--accent" type="button" data-open-modal="Вызов инженера на замер">
           Заказать расчёт
         </button>
@@ -205,17 +206,17 @@
         <div class="footer__col">
           <h3 class="footer__heading">Направления</h3>
           <ul class="footer__list">
-            <li><a class="footer__link" href="services.html">Сборка щитов ВРУ и ГРЩ</a></li>
-            <li><a class="footer__link" href="services.html">Электромонтаж в коттеджах</a></li>
-            <li><a class="footer__link" href="services.html">Монолитное строительство</a></li>
-            <li><a class="footer__link" href="services.html">Малоэтажные дома под ключ</a></li>
-            <li><a class="footer__link" href="services.html">Промышленные кабельные трассы</a></li>
+            <li><a class="footer__link" href="services.html?cat=electro">Сборка щитов ВРУ и ГРЩ</a></li>
+            <li><a class="footer__link" href="services.html?cat=electro">Электромонтаж в коттеджах</a></li>
+            <li><a class="footer__link" href="services.html?cat=build">Монолитное строительство</a></li>
+            <li><a class="footer__link" href="services.html?cat=build">Малоэтажные дома под ключ</a></li>
+            <li><a class="footer__link" href="services.html?cat=electro">Промышленные кабельные трассы</a></li>
           </ul>
         </div>
 
         <div class="footer__col">
           <h3 class="footer__heading">Контактный центр</h3>
-          <p class="footer__contact-item"><strong>Тел.:</strong> <a href="tel:+79997776655">8 999 777 66 55</a></p>
+          <p class="footer__contact-item"><strong>Тел.:</strong> <a href="tel:+79997776655">+7 999 777 66 55</a></p>
           <p class="footer__contact-item"><strong>Почта:</strong> <a href="mailto:info@сети.tech">info@сети.tech</a></p>
           <p class="footer__contact-item"><strong>Офис:</strong> г. Владимир, ул. Производственная, д. 14, корп. 2</p>
           <p class="footer__contact-item"><strong>Режим:</strong> Пн–Сб с 08:00 до 20:00</p>
@@ -266,7 +267,7 @@
         <button class="modal__close" id="modal-close" type="button" aria-label="Закрыть">×</button>
       </div>
       <p class="modal__note" id="modal-note">
-        Оставьте контакты — инженер перезвонит в течение 15 минут. Для срочной связи звоните <a href="tel:+79997776655">8 999 777 66 55</a>.
+        Оставьте контакты — инженер перезвонит в течение 15 минут. Для срочной связи звоните <a href="tel:+79997776655">+7 999 777 66 55</a>.
       </p>
       <form class="modal__form" id="modal-request-form" method="dialog" data-demo-request>
         <div class="form-field">
@@ -281,6 +282,10 @@
           <label class="form-field__label" for="modal-phone">Телефон для связи</label>
           <input class="form-field__input" id="modal-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00" required>
         </div>
+        <label class="form-consent">
+          <input type="checkbox" data-request-consent checked required>
+          <span>Согласен на обработку персональных данных для связи по заявке</span>
+        </label>
         <button class="button button--accent button--full" type="submit">
           Отправить заявку
         </button>
